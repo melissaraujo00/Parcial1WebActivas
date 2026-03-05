@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace AgenciaEnvio.Migrations
 {
     [DbContext(typeof(AgenciaContex))]
-    [Migration("20260305041954_Inicial")]
+    [Migration("20260305054158_Inicial")]
     partial class Inicial
     {
         /// <inheritdoc />
@@ -229,7 +229,7 @@ namespace AgenciaEnvio.Migrations
                     b.Property<int>("DestinatarioId")
                         .HasColumnType("int");
 
-                    b.Property<int>("DestinatarioId1")
+                    b.Property<int?>("DestinatarioId1")
                         .HasColumnType("int");
 
                     b.Property<int>("EstadoId")
@@ -548,7 +548,7 @@ namespace AgenciaEnvio.Migrations
 
             modelBuilder.Entity("AgenciaEnvio.Models.Envio", b =>
                 {
-                    b.HasOne("AgenciaEnvio.Models.Usuario", "Destinatario")
+                    b.HasOne("AgenciaEnvio.Models.Destinatario", "Destinatario")
                         .WithMany()
                         .HasForeignKey("DestinatarioId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -556,9 +556,7 @@ namespace AgenciaEnvio.Migrations
 
                     b.HasOne("AgenciaEnvio.Models.Destinatario", null)
                         .WithMany("Envios")
-                        .HasForeignKey("DestinatarioId1")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("DestinatarioId1");
 
                     b.HasOne("AgenciaEnvio.Models.EstadoEnvio", "EstadoEnvio")
                         .WithMany()

@@ -202,19 +202,13 @@ namespace AgenciaEnvio.Migrations
                     FechaEnvio = table.Column<DateTime>(type: "datetime2", nullable: false),
                     FechaEntrega = table.Column<DateTime>(type: "datetime2", nullable: false),
                     Costo = table.Column<decimal>(type: "decimal(10,2)", nullable: false),
-                    DestinatarioId1 = table.Column<int>(type: "int", nullable: false),
+                    DestinatarioId1 = table.Column<int>(type: "int", nullable: true),
                     SucursalId1 = table.Column<int>(type: "int", nullable: true),
                     UsuarioId = table.Column<int>(type: "int", nullable: true)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Envios", x => x.Id);
-                    table.ForeignKey(
-                        name: "FK_Envios_Clientes_DestinatarioId",
-                        column: x => x.DestinatarioId,
-                        principalTable: "Clientes",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
                         name: "FK_Envios_Clientes_RemitenteId",
                         column: x => x.RemitenteId,
@@ -227,11 +221,16 @@ namespace AgenciaEnvio.Migrations
                         principalTable: "Clientes",
                         principalColumn: "Id");
                     table.ForeignKey(
+                        name: "FK_Envios_Destinatarios_DestinatarioId",
+                        column: x => x.DestinatarioId,
+                        principalTable: "Destinatarios",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Restrict);
+                    table.ForeignKey(
                         name: "FK_Envios_Destinatarios_DestinatarioId1",
                         column: x => x.DestinatarioId1,
                         principalTable: "Destinatarios",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
+                        principalColumn: "Id");
                     table.ForeignKey(
                         name: "FK_Envios_EstadoEnvio_EstadoId",
                         column: x => x.EstadoId,

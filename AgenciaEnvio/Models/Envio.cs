@@ -21,11 +21,11 @@ namespace AgenciaEnvio.Models
         public int RemitenteId { get; set; }
         [ForeignKey("RemitenteId")]
         public Usuario Remitente { get; set; }
-
+        
         [Required]
         public int DestinatarioId { get; set; }
         [ForeignKey("DestinatarioId")]
-        public Usuario Destinatario { get; set; }
+        public Destinatario Destinatario { get; set; }
 
         public int? SucursalId { get; set; }
 
